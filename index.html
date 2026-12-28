@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<title>MenuModulaire</title>
+<style>
+:root{
+  --bg:#f2f5f7;
+  --card:#ffffff;
+  --ink:#101828;
+  --mut:#667085;
+  --line:#e4e9ee;
+  --acc:#0f766e;
+  --acc-2:#0d9488;
+  --soft:#e6f6f4;
+  --soft-2:#f0fdfb;
+  --prot:#0f766e;
+  --gluc:#2563eb;
+  --lip:#d97706;
+  --shadow:0 1px 2px rgba(16,24,40,.04),0 6px 18px rgba(16,24,40,.05);
+  --shadow-sm:0 1px 2px rgba(16,24,40,.05);
+  --r:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.4}
+body{padding-bottom:88px}
+#err{display:none;background:#b91c1c;color:#fff;padding:10px 14px;font-size:13px;font-weight:600}
+
+header{
+  position:sticky;top:0;z-index:15;
+  background:linear-gradient(135deg,#0b5d56 0%,#0f766e 55%,#149186 100%);
+  color:#fff;
+  padding:14px 16px 14px;
+  box-shadow:0 4px 18px rgba(15,118,110,.22);
+}
+.h-top{max-width:860px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{
+  width:34px;height:34px;border-radius:10px;
+  background:rgba(255,255,255,.18);
+  display:grid;place-items:center;font-size:18px;
+  border:1px solid rgba(255,255,255,.25);
+}
+header h1{margin:0;font-size:17px;letter-spacing:-.01em;font-weight:750}
+.sub-brand{font-size:11px;opacity:.85;font-weight:500}
+.badge{
+  font-size:11px;font-weight:600;
+  background:rgba(255,255,255,.18);
+  border:1px solid rgba(255,255,255,.25);
+  color:#fff;padding:4px 10px;border-radius:99px;white-space:nowrap;
+}
+.kpis{
+  max-width:860px;margin:12px auto 0;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+}
+.kpi{
+  background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:12px;padding:8px 6px;text-align:center;
+  backdrop-filter:blur(4px);
+}
+.kpi b{display:block;font-size:16px;font-weight:750;letter-spacing:-.01em}
+.kpi span{font-size:11px;opacity:.88}
+
+main{max-width:860px;margin:14px auto 0;padding:0 12px}
+.panel{display:none;animation:fade .18s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--r);
+  padding:14px;
+  margin-bottom:12px;
+  box-shadow:var(--shadow);
+}
+.card-hero{
+  background:linear-gradient(180deg,#ffffff 0%,#f7fbfa 100%);
+  border:1px solid #d5ebe7;
+}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.row-nowrap{display:flex;align-items:center;gap:6px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+
+.day-card{padding:14px;border-left:4px solid var(--acc);transition:transform .12s ease,box-shadow .12s ease}
+.day-card.sport-on{border-left-color:#2563eb;background:linear-gradient(180deg,#ffffff 0%,#f8fbff 100%)}
+.day-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.day-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.day-name{font-size:16px;font-weight:750;color:var(--ink)}
+.pill{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:11px;font-weight:700;
+  padding:3px 8px;border-radius:99px;white-space:nowrap;
+}
+.pill-kcal{background:#fff7ed;color:#c2410c;border:1px solid #fed7aa}
+.pill-prot{background:var(--soft);color:var(--acc);border:1px solid #b6e3dc}
+.pill-sport{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
+.pill-shaker{background:#f5f3ff;color:#6d28d9;border:1px solid #ddd6fe}
+.day-sub{font-size:12px;color:var(--mut);margin-top:3px}
+.day-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+
+.meal-strip{
+  margin-top:10px;
+  display:grid;grid-template-columns:repeat(2,1fr);gap:8px;
+}
+@media(max-width:620px){.meal-strip{grid-template-columns:1fr}}
+.meal-box{
+  background:#f8fafb;border:1px solid var(--line);border-radius:12px;
+  padding:9px 11px;
+}
+.meal-box.bf-box{background:#fffdf7;border-color:#fde68a}
+.meal-box.left-box{background:#f4f8fb;border-color:#dbeafe}
+.meal-top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px}
+.meal-lbl{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:var(--mut)}
+.bf-box .meal-lbl{color:#92400e}
+.left-box .meal-lbl{color:#1e40af}
+.meal-meta{font-size:11px;font-weight:700;color:var(--mut)}
+.meal-box select{padding:7px 9px;font-size:13px;border-radius:9px}
+.left-items{font-size:12.5px;color:var(--ink);font-weight:600}
+.left-sub{font-size:11px;color:var(--mut);margin-top:3px}
+
+label{display:block;font-size:11px;font-weight:600;color:var(--mut);margin-bottom:4px;text-transform:uppercase;letter-spacing:.03em}
+select,input[type=text],input[type=number]{
+  width:100%;padding:9px 11px;
+  border:1px solid #d0d7df;border-radius:10px;
+  font-size:14px;background:#fff;color:var(--ink);
+  transition:border-color .15s,box-shadow .15s;
+}
+select:focus,input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(15,118,110,.14)}
+
+button{
+  border:1px solid #d0d7df;background:#fff;color:var(--ink);
+  padding:8px 12px;border-radius:10px;
+  font-size:13px;font-weight:650;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  transition:background .12s,transform .08s,border-color .12s;
+  box-shadow:var(--shadow-sm);
+}
+button:active{transform:scale(.97)}
+button.pri{
+  background:linear-gradient(180deg,var(--acc-2),var(--acc));
+  color:#fff;border-color:var(--acc);
+}
+button.pri:hover{filter:brightness(1.04)}
+button.icon-btn{width:36px;height:36px;padding:0;border-radius:10px;font-size:16px}
+button.ghost{background:var(--bg);border-color:var(--line)}
+button:disabled{opacity:.38;cursor:not-allowed;transform:none}
+
+.sport-bar{
+  margin-top:10px;padding:8px 10px;
+  background:var(--bg);border-radius:10px;
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.day-card.sport-on .sport-bar{background:#eff6ff}
+.toggles-group{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.chk{display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-size:13px;font-weight:600;color:var(--ink)}
+.chk input[type=checkbox]{width:17px;height:17px;accent-color:var(--acc);cursor:pointer}
+.chk-shaker input[type=checkbox]{accent-color:#6d28d9}
+.mini-macros{font-size:11.5px;color:var(--mut);font-weight:600}
+
+.opt-box{
+  margin-top:12px;padding:10px 12px;
+  background:#f5f3ff;border:1px solid #ddd6fe;border-radius:12px;
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+}
+.opt-box b{font-size:13px;color:#4c1d95}
+.opt-box .mut{color:#5b21b6;opacity:.85}
+
+.mut{font-size:12px;color:var(--mut)}
+.ok{font-size:12px;color:var(--acc);font-weight:650;min-height:16px;margin-top:6px}
+.section-title{font-size:15px;font-weight:750;margin:0 0 4px;display:flex;align-items:center;gap:6px}
+
+.ray{
+  font-size:11px;font-weight:800;color:var(--acc);
+  text-transform:uppercase;letter-spacing:.05em;
+  margin:14px 0 6px;padding-bottom:4px;border-bottom:2px solid var(--soft);
+}
+.ray:first-child{margin-top:0}
+.item{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:8px 6px;border-bottom:1px dashed var(--line);font-size:14px;border-radius:6px;
+}
+.item:last-child{border-bottom:0}
+.item.done{background:#f8fafb}
+.item.done span{text-decoration:line-through;color:var(--mut)}
+.qty-pill{font-size:12px;font-weight:700;background:var(--bg);padding:3px 8px;border-radius:8px;white-space:nowrap}
+
+.bar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--bg);margin:12px 0 8px}
+.bar i{display:block;height:100%;transition:width .25s ease}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;font-weight:600;color:var(--mut)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:99px;margin-right:4px;vertical-align:middle}
+
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+@media(max-width:560px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
+.stat-box{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.stat-box b{display:block;font-size:15px;font-weight:750}
+.stat-box span{font-size:11px;color:var(--mut);font-weight:600}
+
+.detail-wrap{overflow-x:auto;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:middle}
+th{background:var(--soft);color:#0b5d56;font-weight:750;font-size:11.5px;text-transform:uppercase;letter-spacing:.02em}
+td.num,th.num{text-align:right;white-space:nowrap}
+tr.sport-row td{background:#f8fbff}
+tr.avg-row td{background:#f3f6f8;font-weight:750}
+
+.diff-ok{color:#0f766e;font-weight:700}
+.diff-hi{color:#b45309;font-weight:700}
+.diff-lo{color:#2563eb;font-weight:700}
+
+.sheet{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.boxes{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;font-size:12px;margin-top:12px}
+@media(max-width:600px){.boxes{grid-template-columns:1fr}}
+.box{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.box h3{margin:0 0 4px;font-size:11px;color:var(--acc);text-transform:uppercase}
+.box ul{margin:0;padding-left:16px}
+
+nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:20;
+  display:grid;grid-template-columns:repeat(5,1fr);
+  background:rgba(255,255,255,.96);
+  backdrop-filter:blur(10px);
+  border-top:1px solid var(--line);
+  padding:4px 4px calc(4px + env(safe-area-inset-bottom));
+  box-shadow:0 -4px 16px rgba(16,24,40,.06);
+}
+nav button{
+  border:0;border-radius:12px;padding:6px 2px;
+  font-size:10.5px;font-weight:650;color:var(--mut);
+  background:transparent;box-shadow:none;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+}
+nav button .ni{font-size:17px;line-height:1.1}
+nav button.active{color:var(--acc);background:var(--soft)}
+
+@page{size:A4 portrait;margin:10mm}
+@media print{
+  body{background:#fff;padding:0;color:#000}
+  header,nav,.noprint,#err{display:none!important}
+  main{max-width:none;margin:0;padding:0}
+  .panel{display:none!important}
+  #p-print{display:block!important}
+  .sheet{border:0;padding:0;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<div id="err"></div>
+
+<header>
+  <div class="h-top">
+    <div class="brand">
+      <div class="logo">🥗</div>
+      <div>
+        <h1>MenuModulaire</h1>
+        <div class="sub-brand">Auto-calibrage précis · Kcal &amp; Macros garantis</div>
+      </div>
+    </div>
+    <span class="badge" id="shakerBadge">0 / 7 shakers journée</span>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><b id="kKcal">2800</b><span>Cible kcal/j</span></div>
+    <div class="kpi"><b id="kProt">200 g</b><span>Cible protéines</span></div>
+    <div class="kpi"><b id="kSport">2</b><span>Séances sport</span></div>
+  </div>
+</header>
+
+<main>
+  <!-- SEMAINE -->
+  <section id="p-week" class="panel active">
+    <div class="card card-hero">
+      <div class="row">
+        <div>
+          <div class="section-title">📅 Petit déj, restes du midi &amp; dîners</div>
+          <div class="mut">Chaque jour affiche son petit déj (shaker ou pain + beurre) et les restes du dîner de la veille.</div>
+        </div>
+        <div class="row-nowrap">
+          <button id="btnUndo" class="ghost" disabled title="Annuler la dernière modification">↩ Retour (0)</button>
+          <button class="pri" id="btnDiceAll">🎲 Tout tirer</button>
+        </div>
+      </div>
+      <div class="opt-box">
+        <div>
+          <b>🥤 Shaker de protéines en journée (toute la semaine)</b>
+          <div class="mut">Ajoute 1 shaker (30 g prot) en collation sur chaque jour pour réduire la viande. Réglable aussi jour par jour.</div>
+        </div>
+        <label class="chk chk-shaker">
+          <input type="checkbox" id="optDayShaker">
+          <span>Tout activer</span>
+        </label>
+      </div>
+    </div>
+    <div id="weekList"></div>
+  </section>
+
+  <!-- COURSES -->
+  <section id="p-shop" class="panel">
+    <div class="card card-hero">
+      <div class="section-title">🛒 Liste de courses</div>
+      <div class="grid2">
+        <div>
+          <label for="parts">Multiplicateur (dîner + restes)</label>
+          <select id="parts">
+            <option value="2">2 parts (couple)</option>
+            <option value="3" selected>3 parts (couple + 1 midi)</option>
+            <option value="4">4 parts (couple + 2 midis)</option>
+          </select>
+        </div>
+        <div class="row-nowrap" style="align-items:flex-end">
+          <button class="pri" id="btnCopy" style="flex:1">📋 Copier la liste</button>
+          <button id="btnResetChk" class="ghost">Décocher</button>
+        </div>
+      </div>
+      <div class="ok" id="copyMsg"></div>
+    </div>
+    <div class="card" id="shopList"></div>
+  </section>
+
+  <!-- PERSO -->
+  <section id="p-custom" class="panel">
+    <div class="card card-hero">
+      <div class="section-title">✨ Ajouter une brique calibrée</div>
+      <div class="mut">La portion de base est calculée puis ajustée dynamiquement à tes objectifs.</div>
+      <div class="grid2">
+        <div>
+          <label for="cCat">Catégorie</label>
+          <select id="cCat">
+            <option value="proteines">Protéines</option>
+            <option value="glucides">Glucides</option>
+            <option value="legumes">Légumes</option>
+            <option value="desserts">Dessert</option>
+          </select>
+        </div>
+        <div>
+          <label for="cRay">Rayon</label>
+          <select id="cRay">
+            <option>Boucherie / Poisson</option>
+            <option>Surgelés</option>
+            <option>Fruits &amp; Légumes</option>
+            <option>Frais / Crémerie</option>
+            <option>Épicerie</option>
+          </select>
+        </div>
+        <div>
+          <label for="cNom">Nom de l'aliment</label>
+          <input id="cNom" type="text" placeholder="Ex. Cabillaud surgelé">
+        </div>
+        <div>
+          <label for="cMacro">Prot ou Gluc / 100g</label>
+          <input id="cMacro" type="number" value="22" min="1" max="100">
+        </div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="pri" id="btnAdd">＋ Ajouter &amp; calibrer</button>
+        <span class="ok" id="cMsg" style="margin-top:0"></span>
+      </div>
+    </div>
+    <div class="card" id="catList"></div>
+  </section>
+
+  <!-- OBJECTIFS -->
+  <section id="p-goals" class="panel">
+    <div class="card card-hero">
+      <div class="section-title">🎯 Cibles journalières</div>
+      <div class="mut">Chaque journée s'auto-calibre sur tes kcal et grammes de protéines exacts.</div>
+      <div class="grid2">
+        <div>
+          <label for="tKcal">Calories (kcal / jour)</label>
+          <input id="tKcal" type="number" value="2800" min="1600" max="4500" step="50">
+        </div>
+        <div>
+          <label for="tProt">Protéines (g / jour)</label>
+          <input id="tProt" type="number" value="200" min="80" max="320" step="5">
+        </div>
+      </div>
+      <div class="bar">
+        <i id="bP" style="background:var(--prot)"></i>
+        <i id="bG" style="background:var(--gluc)"></i>
+        <i id="bL" style="background:var(--lip)"></i>
+      </div>
+      <div class="legend" id="macroTxt"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">📊 Détail de ma semaine (réel vs cible)</div>
+      <div class="mut">Inclut petit déj, restes midi, dîner, desserts, cuisson (+ shaker journée / sport si activés).</div>
+      <div class="stats-grid" id="weekAvgStats"></div>
+      <div class="detail-wrap">
+        <table id="weekDetailTable">
+          <thead>
+            <tr>
+              <th>Jour</th>
+              <th class="num">kcal</th>
+              <th class="num">Prot</th>
+              <th class="num">Gluc</th>
+              <th class="num">Lip</th>
+              <th class="num">Écart</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPRIMER -->
+  <section id="p-print" class="panel">
+    <div class="card card-hero row noprint">
+      <div>
+        <div class="section-title">🖨️ Aperçu A4</div>
+        <div class="mut">Planning hebdo + petit déj + restes + courses</div>
+      </div>
+      <button class="pri" id="btnPrint">Imprimer A4</button>
+    </div>
+    <div class="sheet" id="sheet"></div>
+  </section>
+</main>
+
+<nav>
+  <button class="active" data-t="week"><span class="ni">📅</span><span>Semaine</span></button>
+  <button data-t="shop"><span class="ni">🛒</span><span>Courses</span></button>
+  <button data-t="custom"><span class="ni">✨</span><span>Perso</span></button>
+  <button data-t="goals"><span class="ni">🎯</span><span>Objectifs</span></button>
+  <button data-t="print"><span class="ni">🖨️</span><span>Imprimer</span></button>
+</nav>
+
+<script>
+window.onerror=function(m,u,l){var e=document.getElementById("err");if(e){e.style.display="block";e.textContent="Erreur L"+l+": "+m;}};
+(function(){"use strict";
+const DAYS=["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"];
+const CATS=[["proteines","proteine","Protéines"],["glucides","glucide","Glucides"],["legumes","legume","Légumes"],["desserts","dessert","Dessert"]];
+
+const BREAKFASTS={
+  shaker:{id:"shaker",n:"Shaker matin (whey + avoine)",short:"Shaker matin",ray:"Compléments / Épicerie",unit:"dose(s)",p:45,g:68,l:12,k:560},
+  bread:{id:"bread",n:"2 tranches de pain + beurre",short:"2 pain + beurre",ray:"Boulangerie / Frais",unit:"portion(s)",p:8,g:42,l:16,k:344}
+};
+
+const CAT={
+  proteines:[
+    {id:"p1",n:"Blanc de poulet",q:220,u:"g",r:"Boucherie / Poisson",p:51,g:0,l:5,k:249},
+    {id:"p2",n:"Émincé de dinde",q:225,u:"g",r:"Boucherie / Poisson",p:50,g:0,l:4,k:236},
+    {id:"p3",n:"Bœuf haché 5%",q:220,u:"g",r:"Boucherie / Poisson",p:46,g:0,l:11,k:283},
+    {id:"p4",n:"Colin surgelé",q:260,u:"g",r:"Surgelés",p:47,g:0,l:2,k:206},
+    {id:"p5",n:"Œufs entiers (gros)",q:6,u:"œuf(s)",r:"Frais / Crémerie",p:42,g:2,l:33,k:473}
+  ],
+  glucides:[
+    {id:"g1",n:"Riz basmati cuit",q:260,u:"g",r:"Épicerie",p:7,g:73,l:1,k:329},
+    {id:"g2",n:"Pâtes semi-complètes",q:250,u:"g",r:"Épicerie",p:13,g:72,l:2,k:358},
+    {id:"g3",n:"Pommes de terre",q:350,u:"g",r:"Fruits & Légumes",p:7,g:70,l:0,k:308}
+  ],
+  legumes:[
+    {id:"l1",n:"Ratatouille bio surg.",q:220,u:"g",r:"Surgelés",p:2,g:10,l:4,k:84},
+    {id:"l2",n:"Poireaux / carottes",q:200,u:"g",r:"Fruits & Légumes",p:2,g:12,l:0,k:56},
+    {id:"l3",n:"Brocoli surgelé",q:200,u:"g",r:"Surgelés",p:6,g:8,l:1,k:65}
+  ],
+  desserts:[
+    {id:"d1",n:"Skyr + compote",q:1,u:"part",r:"Frais / Crémerie",p:14,g:18,l:0,k:128},
+    {id:"d2",n:"Clémentines + choc 80%",q:1,u:"part",r:"Fruits & Légumes",p:3,g:20,l:9,k:173},
+    {id:"d3",n:"Fromage blanc + miel",q:1,u:"part",r:"Frais / Crémerie",p:12,g:16,l:5,k:157}
+  ]
+};
+
+const DAY_SHAKER={p:30,g:3,l:1,k:141};
+const SPORT_SHAKER={p:26,g:2,l:1,k:121};
+const COOKING_FAT={p:0,g:0,l:12,k:108};
+
+const S={
+  kcal:2800,
+  prot:200,
+  parts:3,
+  chk:{},
+  hist:[],
+  dayHist:DAYS.map(()=>[]),
+  week:DAYS.map((d,i)=>({
+    d,
+    breakfast:"shaker",
+    sport:i===1||i===3,
+    dayShaker:false,
+    proteine:CAT.proteines[i%CAT.proteines.length].id,
+    glucide:CAT.glucides[i%CAT.glucides.length].id,
+    legume:CAT.legumes[i%CAT.legumes.length].id,
+    dessert:CAT.desserts[i%CAT.desserts.length].id
+  }))
+};
+
+const $=id=>document.getElementById(id);
+
+function macros(){
+  const kcal=Math.max(1600,+S.kcal||2800);
+  const prot=Math.max(80,+S.prot||200);
+  const lip=Math.round(Math.max(540,kcal*.27)/9);
+  const gluc=Math.max(50,Math.round((kcal-prot*4-lip*9)/4));
+  return{kcal,prot,gluc,lip};
+}
+
+function item(cat,id){
+  return(CAT[cat]||[]).find(x=>x.id===id)||CAT[cat][0];
+}
+function bf(id){
+  return BREAKFASTS[id]||BREAKFASTS.shaker;
+}
+
+function getDayCalibration(idx){
+  const e=S.week[idx];
+  const prev=S.week[(idx+6)%7];
+  const target=macros();
+  const b=bf(e.breakfast);
+
+  const fixedP = b.p
+    + (e.dayShaker?DAY_SHAKER.p:0)
+    + (e.sport?SPORT_SHAKER.p:0)
+    + item("legumes",e.legume).p + item("desserts",e.dessert).p
+    + item("legumes",prev.legume).p + item("desserts",prev.dessert).p;
+
+  const fixedK = b.k + COOKING_FAT.k*2
+    + (e.dayShaker?DAY_SHAKER.k:0)
+    + (e.sport?SPORT_SHAKER.k:0)
+    + item("legumes",e.legume).k + item("desserts",e.dessert).k
+    + item("legumes",prev.legume).k + item("desserts",prev.dessert).k;
+
+  const pCur=item("proteines",e.proteine);
+  const pPrev=item("proteines",prev.proteine);
+  const baseProtP = pCur.p + pPrev.p;
+
+  const gCur=item("glucides",e.glucide);
+  const gPrev=item("glucides",prev.glucide);
+  const baseGlucP = gCur.p + gPrev.p;
+  const baseGlucK = gCur.k + gPrev.k;
+
+  let protFactor = (target.prot - fixedP - baseGlucP) / Math.max(1, baseProtP);
+  protFactor = Math.min(2.2, Math.max(0.35, protFactor));
+
+  const protK = (pCur.k + pPrev.k) * protFactor;
+  let glucFactor = (target.kcal - fixedK - protK) / Math.max(1, baseGlucK);
+  glucFactor = Math.min(2.8, Math.max(0.4, glucFactor));
+
+  protFactor = (target.prot - fixedP - baseGlucP * glucFactor) / Math.max(1, baseProtP);
+  protFactor = Math.min(2.2, Math.max(0.35, protFactor));
+
+  return{protFactor,glucFactor};
+}
+
+function calibratedQty(cat,it,factor=1){
+  if(cat==="proteines"||cat==="glucides"){
+    const val=it.q*factor;
+    if(it.u==="œuf(s)")return Math.max(1,Math.round(val));
+    if(it.u==="g")return Math.max(30,Math.round(val/5)*5);
+    return Math.max(1,Math.round(val));
+  }
+  return it.q;
+}
+
+function itemScaledMacros(cat,it,factor=1){
+  const q=calibratedQty(cat,it,factor);
+  const ratio=it.q>0?q/it.q:1;
+  return{q,p:it.p*ratio,g:it.g*ratio,l:it.l*ratio,k:it.k*ratio};
+}
+
+function calcDayTotals(idx){
+  const e=S.week[idx];
+  const prev=S.week[(idx+6)%7];
+  const cal=getDayCalibration(idx);
+  const b=bf(e.breakfast);
+  const add=(acc,m)=>{acc.p+=m.p;acc.g+=m.g;acc.l+=m.l;acc.k+=m.k};
+  const tot={p:0,g:0,l:0,k:0};
+
+  add(tot,b);
+  if(e.dayShaker)add(tot,DAY_SHAKER);
+  if(e.sport)add(tot,SPORT_SHAKER);
+  add(tot,COOKING_FAT);add(tot,COOKING_FAT);
+
+  add(tot,itemScaledMacros("proteines",item("proteines",e.proteine),cal.protFactor));
+  add(tot,itemScaledMacros("glucides",item("glucides",e.glucide),cal.glucFactor));
+  add(tot,itemScaledMacros("legumes",item("legumes",e.legume),1));
+  add(tot,itemScaledMacros("desserts",item("desserts",e.dessert),1));
+
+  add(tot,itemScaledMacros("proteines",item("proteines",prev.proteine),cal.protFactor));
+  add(tot,itemScaledMacros("glucides",item("glucides",prev.glucide),cal.glucFactor));
+  add(tot,itemScaledMacros("legumes",item("legumes",prev.legume),1));
+  add(tot,itemScaledMacros("desserts",item("desserts",prev.dessert),1));
+
+  return{
+    p:Math.round(tot.p),
+    g:Math.round(tot.g),
+    l:Math.round(tot.l),
+    k:Math.round(tot.k),
+    protFactor:cal.protFactor,
+    glucFactor:cal.glucFactor
+  };
+}
+
+function pushGlobalH(){
+  S.hist.push(S.week.map(x=>({...x})));
+  if(S.hist.length>25)S.hist.shift();
+  updUndoBtns();
+}
+function pushDayH(idx){
+  S.dayHist[idx].push({...S.week[idx]});
+  if(S.dayHist[idx].length>15)S.dayHist[idx].shift();
+  pushGlobalH();
+}
+function updUndoBtns(){
+  const g=$("btnUndo");
+  if(g){g.disabled=!S.hist.length;g.textContent="↩ Retour ("+S.hist.length+")";}
+  document.querySelectorAll("[data-undo-day]").forEach(b=>{
+    const i=+b.dataset.undoDay;
+    b.disabled=!S.dayHist[i].length;
+    b.title=S.dayHist[i].length?"Annuler la dernière modif de "+DAYS[i]:"Aucun historique pour "+DAYS[i];
+  });
+}
+
+function randDay(e){
+  CATS.forEach(([c,k])=>{
+    const a=CAT[c].filter(x=>x.id!==e[k]);
+    if(a.length)e[k]=a[Math.floor(Math.random()*a.length)].id;
+  });
+}
+
+function shopMap(){
+  const t=new Map();
+  const addShop=(ray,name,unit,qty)=>{
+    const key=ray+"|"+name+"|"+unit;
+    const prev=t.get(key)||{r:ray,n:name,u:unit,q:0};
+    prev.q+=qty;
+    t.set(key,prev);
+  };
+
+  S.week.forEach((e,i)=>{
+    const cal=getDayCalibration(i);
+    CATS.forEach(([c,k])=>{
+      const it=item(c,e[k]);
+      const f=c==="proteines"?cal.protFactor:(c==="glucides"?cal.glucFactor:1);
+      const q=calibratedQty(c,it,f)*S.parts;
+      addShop(it.r,it.n,it.u,q);
+    });
+    const b=bf(e.breakfast);
+    if(b.id==="shaker"){
+      addShop("Compléments / Épicerie","Whey isolate native (doses 30g)","dose(s)",1);
+    }else{
+      addShop("Boulangerie / Frais","Pain (2 tranches / jour)","portion(s)",1);
+      addShop("Frais / Crémerie","Beurre (portion matin)","portion(s)",1);
+    }
+    if(e.dayShaker)addShop("Compléments / Épicerie","Whey isolate native (doses 30g)","dose(s)",1);
+    if(e.sport)addShop("Compléments / Épicerie","Whey isolate native (doses 30g)","dose(s)",1);
+  });
+
+  const m=new Map();
+  t.forEach((v,k)=>{if(!m.has(v.r))m.set(v.r,[]);m.get(v.r).push({k,...v})});
+  return m;
+}
+
+function opts(c,sel,factor){
+  return CAT[c].map(it=>{
+    const q=calibratedQty(c,it,factor);
+    const suf=it.u==="g"?" (~"+q+"g)":(it.u==="œuf(s)"?" (~"+q+" œufs)":"");
+    return '<option value="'+it.id+'"'+(it.id===sel?" selected":"")+'>'+it.n+suf+"</option>";
+  }).join("");
+}
+
+function bfOpts(sel){
+  return Object.values(BREAKFASTS).map(b=>
+    '<option value="'+b.id+'"'+(b.id===sel?" selected":"")+'>'+b.n+' ('+b.k+' kcal · '+b.p+'g P)</option>'
+  ).join("");
+}
+
+function rHead(){
+  const m=macros();
+  const dsCount=S.week.filter(x=>x.dayShaker).length;
+  $("kKcal").textContent=m.kcal;
+  $("kProt").textContent=m.prot+" g";
+  $("kSport").textContent=S.week.filter(x=>x.sport).length;
+  $("shakerBadge").textContent=dsCount+"/7 shakers journée";
+  const master=$("optDayShaker");
+  master.checked=dsCount===7;
+  master.indeterminate=dsCount>0&&dsCount<7;
+}
+
+function rWeek(){
+  $("weekList").innerHTML=S.week.map((e,i)=>{
+    const dt=calcDayTotals(i);
+    const prevIdx=(i+6)%7;
+    const prev=S.week[prevIdx];
+    const b=bf(e.breakfast);
+    const hasH=S.dayHist[i].length>0;
+
+    const pPrev=itemScaledMacros("proteines",item("proteines",prev.proteine),dt.protFactor);
+    const gPrev=itemScaledMacros("glucides",item("glucides",prev.glucide),dt.glucFactor);
+    const lPrev=item("legumes",prev.legume);
+    const dPrev=item("desserts",prev.dessert);
+    const leftSummary=
+      item("proteines",prev.proteine).n+" ("+pPrev.q+" "+item("proteines",prev.proteine).u+") · "+
+      item("glucides",prev.glucide).n+" ("+gPrev.q+" "+item("glucides",prev.glucide).u+") · "+
+      lPrev.n+" · "+dPrev.n;
+
+    return (
+      '<div class="card day-card'+(e.sport?" sport-on":"")+'">' +
+        '<div class="day-head">' +
+          '<div>' +
+            '<div class="day-title">' +
+              '<span class="day-name">'+e.d+'</span>' +
+              '<span class="pill pill-kcal">🔥 '+dt.k+' kcal</span>' +
+              '<span class="pill pill-prot">💪 '+dt.p+'g prot</span>' +
+              (e.dayShaker?'<span class="pill pill-shaker">🥤 +1 shaker</span>':"") +
+              (e.sport?'<span class="pill pill-sport">🏋️ Sport</span>':"") +
+            '</div>' +
+            '<div class="day-sub">Matin : '+b.short+' · Midi : restes de '+DAYS[prevIdx]+'</div>' +
+          '</div>' +
+          '<div class="day-actions">' +
+            '<button class="icon-btn ghost" data-undo-day="'+i+'"'+(hasH?"":" disabled")+' title="Retour arrière '+e.d+'">↩</button>' +
+            '<button class="icon-btn pri" data-dice="'+i+'" title="Tirage aléatoire '+e.d+'">🎲</button>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="meal-strip">' +
+          '<div class="meal-box bf-box">' +
+            '<div class="meal-top"><span class="meal-lbl">☀️ Petit déjeuner</span><span class="meal-meta">'+b.k+' kcal · '+b.p+'g P</span></div>' +
+            '<select data-bf="'+i+'">'+bfOpts(e.breakfast)+'</select>' +
+          '</div>' +
+          '<div class="meal-box left-box">' +
+            '<div class="meal-top"><span class="meal-lbl">🥡 Restes du midi (dîner '+DAYS[prevIdx]+')</span><span class="meal-meta">×1 part</span></div>' +
+            '<div class="left-items">'+leftSummary+'</div>' +
+            '<div class="left-sub">Auto-calibrés sur le dîner de '+DAYS[prevIdx]+'</div>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="grid2">' +
+          CATS.map(([c,k,l])=>{
+            const f=c==="proteines"?dt.protFactor:(c==="glucides"?dt.glucFactor:1);
+            return '<div><label>Dîner · '+l+'</label><select data-i="'+i+'" data-k="'+k+'">'+opts(c,e[k],f)+'</select></div>';
+          }).join("") +
+        '</div>' +
+        '<div class="sport-bar">' +
+          '<div class="toggles-group">' +
+            '<label class="chk"><input type="checkbox" data-sp="'+i+'"'+(e.sport?" checked":"")+'><span>Sport (+ whey)</span></label>' +
+            '<label class="chk chk-shaker"><input type="checkbox" data-ds="'+i+'"'+(e.dayShaker?" checked":"")+'><span>Shaker journée (+30g P)</span></label>' +
+          '</div>' +
+          '<span class="mini-macros">G '+dt.g+'g · L '+dt.l+'g</span>' +
+        '</div>' +
+      '</div>'
+    );
+  }).join("");
+  updUndoBtns();
+}
+
+function rShop(){
+  const m=shopMap();
+  let h="";
+  m.forEach((arr,r)=>{
+    h+='<div class="ray">'+r+'</div>';
+    arr.forEach(it=>{
+      const d=!!S.chk[it.k];
+      h+='<div class="item'+(d?" done":"")+'"><label class="chk"><input type="checkbox" data-ck="'+encodeURIComponent(it.k)+'"'+(d?" checked":"")+'><span>'+it.n+'</span></label><span class="qty-pill">'+Math.round(it.q)+' '+it.u+'</span></div>';
+    });
+  });
+  $("shopList").innerHTML=h||'<div class="mut">Vide</div>';
+}
+
+function rCat(){
+  const m=macros(),rows=[];
+  CATS.forEach(([c,,l])=>CAT[c].forEach(it=>{
+    rows.push('<div class="item"><span><b>'+l+'</b> · '+it.n+' <span class="mut">('+it.r+' · base '+it.k+' kcal / '+it.p+'g P)</span></span><span class="qty-pill">'+it.q+' '+it.u+'</span></div>');
+  }));
+  $("catList").innerHTML='<div class="section-title" style="margin-bottom:6px">📚 Catalogue de base (auto-ajusté à '+m.kcal+' kcal / '+m.prot+'g P)</div>'+rows.join("");
+}
+
+function rGoals(){
+  const m=macros();
+  const tot=m.prot*4+m.gluc*4+m.lip*9||1;
+  const p=Math.round(m.prot*400/tot),g=Math.round(m.gluc*400/tot),l=Math.max(5,100-p-g);
+  $("bP").style.width=p+"%";
+  $("bG").style.width=g+"%";
+  $("bL").style.width=l+"%";
+  $("macroTxt").innerHTML=
+    '<span><i class="dot" style="background:var(--prot)"></i>Protéines '+m.prot+'g ('+p+'%)</span>' +
+    '<span><i class="dot" style="background:var(--gluc)"></i>Glucides '+m.gluc+'g ('+g+'%)</span>' +
+    '<span><i class="dot" style="background:var(--lip)"></i>Lipides '+m.lip+'g ('+l+'%)</span>';
+
+  let sumK=0,sumP=0,sumG=0,sumL=0;
+  const rows=S.week.map((e,i)=>{
+    const dt=calcDayTotals(i);
+    sumK+=dt.k;sumP+=dt.p;sumG+=dt.g;sumL+=dt.l;
+    const diff=dt.k-m.kcal;
+    const cls=Math.abs(diff)<=120?"diff-ok":(diff>0?"diff-hi":"diff-lo");
+    const diffTxt=(diff>=0?"+":"")+diff;
+    return '<tr class="'+(e.sport?"sport-row":"")+'">' +
+      '<td><b>'+e.d+'</b>'+(e.breakfast==="bread"?' 🍞':' 🥤')+(e.dayShaker?' 🥤':"")+(e.sport?' 🏋️':"")+'</td>' +
+      '<td class="num"><b>'+dt.k+'</b></td>' +
+      '<td class="num">'+dt.p+'g</td>' +
+      '<td class="num">'+dt.g+'g</td>' +
+      '<td class="num">'+dt.l+'g</td>' +
+      '<td class="num '+cls+'">'+diffTxt+'</td>' +
+    '</tr>';
+  });
+  const avgK=Math.round(sumK/7),avgP=Math.round(sumP/7),avgG=Math.round(sumG/7),avgL=Math.round(sumL/7);
+  const avgDiff=avgK-m.kcal;
+  const avgCls=Math.abs(avgDiff)<=120?"diff-ok":(avgDiff>0?"diff-hi":"diff-lo");
+
+  rows.push(
+    '<tr class="avg-row">' +
+      '<td>Moyenne / j</td>' +
+      '<td class="num">'+avgK+'</td>' +
+      '<td class="num">'+avgP+'g</td>' +
+      '<td class="num">'+avgG+'g</td>' +
+      '<td class="num">'+avgL+'g</td>' +
+      '<td class="num '+avgCls+'">'+(avgDiff>=0?"+":"")+avgDiff+'</td>' +
+    '</tr>'
+  );
+  $("weekDetailTable").querySelector("tbody").innerHTML=rows.join("");
+
+  $("weekAvgStats").innerHTML=
+    '<div class="stat-box"><b>'+avgK+'</b><span>Moy. kcal/j</span></div>' +
+    '<div class="stat-box"><b>'+avgP+' g</b><span>Moy. prot/j</span></div>' +
+    '<div class="stat-box"><b>'+avgG+' g</b><span>Moy. gluc/j</span></div>' +
+    '<div class="stat-box"><b>'+avgL+' g</b><span>Moy. lip/j</span></div>';
+}
+
+function shortIt(c,id,factor){
+  const it=item(c,id);
+  const q=calibratedQty(c,it,factor);
+  return it.n+" ("+q+" "+it.u+")";
+}
+
+function rPrint(){
+  const m=macros(),byR=shopMap();
+  const dsCount=S.week.filter(x=>x.dayShaker).length;
+  const tr=S.week.map((e,i)=>{
+    const dt=calcDayTotals(i);
+    const prevIdx=(i+6)%7;
+    const b=bf(e.breakfast);
+    return '<tr>' +
+      '<td><b>'+e.d+'</b><br><span class="mut">'+b.short+'<br>Restes '+DAYS[prevIdx]+'<br>'+dt.k+' kcal · '+dt.p+'g P</span></td>' +
+      CATS.map(([c,k])=>{
+        const f=c==="proteines"?dt.protFactor:(c==="glucides"?dt.glucFactor:1);
+        return '<td>'+shortIt(c,e[k],f)+'</td>';
+      }).join("") +
+    '</tr>';
+  }).join("");
+  const bx=[];
+  byR.forEach((arr,r)=>bx.push('<div class="box"><h3>'+r+'</h3><ul>'+arr.map(it=>'<li>'+it.n+' — <b>'+Math.round(it.q)+' '+it.u+'</b></li>').join("")+'</ul></div>'));
+  $("sheet").innerHTML=
+    '<div class="row" style="border-bottom:2px solid var(--acc);padding-bottom:8px">' +
+      '<div><b style="font-size:15px">MenuModulaire — Semaine A4</b><div class="mut">Base courses : '+S.parts+' parts · Shakers journée : '+dsCount+'/7</div></div>' +
+      '<div class="mut"><b>Cible : '+m.kcal+' kcal</b> · '+m.prot+'g P · '+m.gluc+'g G · '+m.lip+'g L</div>' +
+    '</div>' +
+    '<table><thead><tr><th>Jour / Matin / Midi</th><th>Protéines</th><th>Glucides</th><th>Légumes</th><th>Dessert</th></tr></thead><tbody>'+tr+'</tbody></table>' +
+    '<div class="boxes">'+bx.join("")+'</div>';
+}
+
+function rAll(){rHead();rWeek();rShop();rCat();rGoals();rPrint()}
+
+function bind(){
+  document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+    const t=b.dataset.t;
+    document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));
+    document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id==="p-"+t));
+    if(t==="print")rPrint();
+    if(t==="goals")rGoals();
+  });
+  $("optDayShaker").onchange=e=>{
+    const val=e.target.checked;
+    S.week.forEach((d,i)=>{S.dayHist[i].push({...d});if(S.dayHist[i].length>15)S.dayHist[i].shift()});
+    pushGlobalH();
+    S.week.forEach(d=>d.dayShaker=val);
+    rAll();
+  };
+  $("btnUndo").onclick=()=>{
+    const p=S.hist.pop();
+    if(p){S.week=p;rAll()}
+  };
+  $("btnDiceAll").onclick=()=>{
+    S.week.forEach((e,i)=>{S.dayHist[i].push({...e});if(S.dayHist[i].length>15)S.dayHist[i].shift()});
+    pushGlobalH();
+    S.week.forEach(randDay);
+    rAll();
+  };
+  $("weekList").onclick=e=>{
+    const u=e.target.closest("[data-undo-day]");
+    if(u){
+      const i=+u.dataset.undoDay;
+      const prev=S.dayHist[i].pop();
+      if(prev){S.week[i]=prev;rAll()}
+      return;
+    }
+    const b=e.target.closest("[data-dice]");
+    if(!b)return;
+    const i=+b.dataset.dice;
+    pushDayH(i);
+    randDay(S.week[i]);
+    rAll();
+  };
+  $("weekList").onchange=e=>{
+    const bfSel=e.target.closest("select[data-bf]");
+    if(bfSel){
+      const i=+bfSel.dataset.bf;
+      pushDayH(i);
+      S.week[i].breakfast=bfSel.value;
+      rAll();
+      return;
+    }
+    const s=e.target.closest("select[data-i]");
+    if(s){
+      const i=+s.dataset.i;
+      pushDayH(i);
+      S.week[i][s.dataset.k]=s.value;
+      rAll();
+      return;
+    }
+    const sp=e.target.closest("[data-sp]");
+    if(sp){
+      const i=+sp.dataset.sp;
+      pushDayH(i);
+      S.week[i].sport=sp.checked;
+      rAll();
+      return;
+    }
+    const ds=e.target.closest("[data-ds]");
+    if(ds){
+      const i=+ds.dataset.ds;
+      pushDayH(i);
+      S.week[i].dayShaker=ds.checked;
+      rAll();
+    }
+  };
+  $("parts").onchange=e=>{S.parts=+e.target.value||3;rShop();rPrint()};
+  $("shopList").onchange=e=>{
+    const c=e.target.closest("[data-ck]");
+    if(!c)return;
+    S.chk[decodeURIComponent(c.dataset.ck)]=c.checked;
+    rShop();
+  };
+  $("btnResetChk").onclick=()=>{S.chk={};rShop()};
+  $("btnCopy").onclick=async()=>{
+    const lines=Array.from(document.querySelectorAll("#shopList .item")).map(r=>"- "+r.querySelector("span").textContent+" : "+r.querySelector(".qty-pill").textContent);
+    try{
+      await navigator.clipboard.writeText(lines.join("\n"));
+      $("copyMsg").textContent="Liste copiée dans le presse-papiers !";
+    }catch(_){
+      $("copyMsg").textContent="Copie auto indisponible ici.";
+    }
+  };
+  $("btnAdd").onclick=()=>{
+    const c=$("cCat").value,r=$("cRay").value,n=$("cNom").value.trim(),mc=Math.max(1,+$("cMacro").value||20);
+    if(!n){$("cMsg").textContent="Nom requis.";return}
+    const ref=c==="proteines"?46:c==="glucides"?60:0;
+    const q=ref?Math.round(ref/mc*100):200;
+    const p=c==="proteines"?ref:c==="glucides"?Math.round(q*0.03):2;
+    const g=c==="glucides"?ref:c==="legumes"?10:0;
+    const l=c==="proteines"?5:2;
+    const k=Math.round(p*4+g*4+l*9);
+    CAT[c].push({id:"c"+Date.now(),n,q,u:"g",r,p,g,l,k});
+    $("cNom").value="";
+    $("cMsg").textContent="Ajouté : "+n+" (base "+q+"g, "+k+" kcal).";
+    rAll();
+  };
+  ["tKcal","tProt"].forEach(id=>$(id).oninput=()=>{
+    S.kcal=+$("tKcal").value||2800;
+    S.prot=+$("tProt").value||200;
+    rAll();
+  });
+  $("btnPrint").onclick=()=>{rPrint();window.print()};
+}
+
+function init(){bind();rAll()}
+document.readyState==="loading"?document.addEventListener("DOMContentLoaded",init):init();
+})();
+</script>
+</body>
+</html>
