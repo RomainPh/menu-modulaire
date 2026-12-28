@@ -37,6 +37,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
     .badge {
       font-size: 0.75rem;
@@ -45,6 +46,7 @@
       color: var(--accent);
       padding: 3px 8px;
       border-radius: 999px;
+      white-space: nowrap;
     }
     .kpi-bar {
       display: grid;
@@ -61,7 +63,7 @@
     }
     .kpi strong { display: block; font-size: 0.95rem; }
     main {
-      max-width: 780px;
+      max-width: 840px;
       margin: 14px auto 0;
       padding: 0 12px;
     }
@@ -80,6 +82,7 @@
       align-items: center;
       gap: 8px;
       margin-bottom: 8px;
+      flex-wrap: wrap;
     }
     .day-title { font-weight: 700; font-size: 0.95rem; }
     .day-sub { font-size: 0.78rem; color: var(--muted); }
@@ -124,6 +127,10 @@
       font-weight: 600;
       cursor: pointer;
     }
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
     button.primary {
       background: var(--accent);
       color: #fff;
@@ -145,6 +152,7 @@
       padding: 7px 0;
       border-bottom: 1px dashed var(--line);
       font-size: 0.88rem;
+      gap: 8px;
     }
     .course-item:last-child { border-bottom: none; }
     .course-item.done span { text-decoration: line-through; color: var(--muted); }
@@ -161,13 +169,71 @@
     .m-l { background: #d97706; }
     .note { font-size: 0.8rem; color: var(--muted); line-height: 1.4; }
     .status-msg { font-size: 0.82rem; color: var(--accent); font-weight: 600; min-height: 1.1em; }
+
+    /* Apercu A4 */
+    .a4-sheet {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .a4-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .a4-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      margin-bottom: 14px;
+    }
+    .a4-table th, .a4-table td {
+      border: 1px solid var(--line);
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .a4-table th {
+      background: var(--accent-soft);
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .a4-courses-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      font-size: 0.8rem;
+    }
+    @media (max-width: 640px) { .a4-courses-grid { grid-template-columns: 1fr; } }
+    .a4-box {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .a4-box h3 {
+      margin: 0 0 4px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .a4-box ul {
+      margin: 0;
+      padding-left: 16px;
+    }
+
     nav.tabs {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       background: var(--card);
       border-top: 1px solid var(--line);
       z-index: 20;
@@ -175,14 +241,51 @@
     nav.tabs button {
       border: none;
       border-radius: 0;
-      padding: 10px 4px;
-      font-size: 0.76rem;
+      padding: 10px 2px;
+      font-size: 0.72rem;
       color: var(--muted);
       background: transparent;
     }
     nav.tabs button.active {
       color: var(--accent);
       background: var(--accent-soft);
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 10mm;
+    }
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+        color: #000;
+      }
+      header, nav.tabs, .no-print {
+        display: none !important;
+      }
+      main {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+      }
+      .panel {
+        display: none !important;
+      }
+      #panel-print {
+        display: block !important;
+      }
+      .a4-sheet {
+        border: none;
+        border-radius: 0;
+        padding: 0;
+      }
+      .a4-table {
+        font-size: 0.76rem;
+      }
+      .a4-table th, .a4-table td {
+        padding: 4px 6px;
+      }
     }
   </style>
 </head>
@@ -207,9 +310,12 @@
             <div class="day-title">Dîners modulaires + Restes le midi</div>
             <div class="day-sub">Matin : shaker mixeur nomade · Semaine midi : restes de la veille</div>
           </div>
-          <button class="primary small" id="btnShuffleWeek">Permuter semaine</button>
+          <div class="row-actions" style="margin-top:0;">
+            <button class="small" id="btnUndo" disabled>↩ Retour (0)</button>
+            <button class="primary small" id="btnDiceWeek">🎲 Aléatoire semaine</button>
+          </div>
         </div>
-        <div class="note">Les jours de sport (après le travail), un shaker whey isolate native neutre s'ajoute avant le dîner.</div>
+        <div class="note">Clique sur 🎲 pour un tirage aléatoire du jour, ou sur ↩ Retour pour annuler le dernier changement.</div>
       </div>
       <div id="weekContainer"></div>
     </section>
@@ -290,4 +396,205 @@
         </div>
         <div class="macro-bar">
           <div class="m-p" id="barProt" style="width:30%"></div>
-          <div class="m-g" id
+          <div class="m-g" id="barGluc" style="width:43%"></div>
+          <div class="m-l" id="barLip" style="width:27%"></div>
+        </div>
+        <div class="note" id="macroSummary"></div>
+      </div>
+    </section>
+
+    <section id="panel-print" class="panel">
+      <div class="card no-print">
+        <div class="day-head" style="margin-bottom:0;">
+          <div>
+            <div class="day-title">Aperçu impression A4</div>
+            <div class="day-sub">Menu de la semaine + synthèse courses calibrée</div>
+          </div>
+          <button class="primary" id="btnPrintA4">🖨️ Imprimer A4</button>
+        </div>
+      </div>
+      <div class="a4-sheet" id="printSheet"></div>
+    </section>
+  </main>
+
+  <nav class="tabs" aria-label="Navigation principale">
+    <button class="active" data-tab="semaine">Semaine</button>
+    <button data-tab="courses">Courses</button>
+    <button data-tab="perso">Perso</button>
+    <button data-tab="objectifs">Objectifs</button>
+    <button data-tab="print">Imprimer</button>
+  </nav>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const DAYS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
+      const CATEGORIES = ["proteines", "glucides", "legumes", "desserts"];
+      const MAX_HISTORY = 25;
+
+      const CATALOG = {
+        proteines: [
+          { id: "p_poulet", nom: "Blanc de poulet", baseQty: 220, unit: "g", macroRef: 23, rayon: "Boucherie / Poisson" },
+          { id: "p_dinde", nom: "Émincé de dinde", baseQty: 225, unit: "g", macroRef: 22, rayon: "Boucherie / Poisson" },
+          { id: "p_boeuf5", nom: "Bœuf haché 5%", baseQty: 220, unit: "g", macroRef: 21, rayon: "Boucherie / Poisson" },
+          { id: "p_colin", nom: "Filets de colin surgelés", baseQty: 260, unit: "g", macroRef: 18, rayon: "Surgelés" }
+        ],
+        glucides: [
+          { id: "g_riz", nom: "Riz basmati (poids cuit)", baseQty: 220, unit: "g", macroRef: 28, rayon: "Épicerie" },
+          { id: "g_pates", nom: "Pâtes semi-complètes (cuites)", baseQty: 210, unit: "g", macroRef: 29, rayon: "Épicerie" },
+          { id: "g_pdt", nom: "Pommes de terre vapeur", baseQty: 300, unit: "g", macroRef: 20, rayon: "Fruits & Légumes" }
+        ],
+        legumes: [
+          { id: "l_ratatouille", nom: "Ratatouille surgelée bio", baseQty: 220, unit: "g", macroRef: 1, rayon: "Surgelés" },
+          { id: "l_poireaux", nom: "Poireaux / carottes", baseQty: 200, unit: "g", macroRef: 1, rayon: "Fruits & Légumes" },
+          { id: "l_brocoli", nom: "Brocoli surgelé", baseQty: 200, unit: "g", macroRef: 3, rayon: "Surgelés" }
+        ],
+        desserts: [
+          { id: "d_skyr", nom: "Skyr + compote sans sucre", baseQty: 1, unit: "portion", macroRef: 12, rayon: "Frais / Crémerie" },
+          { id: "d_fruit_choc", nom: "Clémentines + chocolat noir 80%", baseQty: 1, unit: "portion", macroRef: 4, rayon: "Fruits & Légumes" },
+          { id: "d_fb", nom: "Fromage blanc 3% + miel", baseQty: 1, unit: "portion", macroRef: 11, rayon: "Frais / Crémerie" }
+        ]
+      };
+
+      const state = {
+        targets: { kcal: 2800, prot: 200 },
+        parts: 3,
+        checkedCourses: Object.create(null),
+        history: [],
+        week: DAYS.map((day, idx) => ({
+          day,
+          sport: idx === 1 || idx === 3,
+          proteine: CATALOG.proteines[idx % CATALOG.proteines.length].id,
+          glucide: CATALOG.glucides[idx % CATALOG.glucides.length].id,
+          legume: CATALOG.legumes[idx % CATALOG.legumes.length].id,
+          dessert: CATALOG.desserts[idx % CATALOG.desserts.length].id
+        }))
+      };
+
+      function cloneWeek() {
+        return state.week.map((d) => ({ ...d }));
+      }
+
+      function pushHistory() {
+        state.history.push(cloneWeek());
+        if (state.history.length > MAX_HISTORY) {
+          state.history.shift();
+        }
+        updateUndoButton();
+      }
+
+      function updateUndoButton() {
+        const btn = document.getElementById("btnUndo");
+        if (!btn) return;
+        const count = state.history.length;
+        btn.disabled = count === 0;
+        btn.textContent = `↩ Retour (${count})`;
+      }
+
+      function randomCategoryId(cat, currentId) {
+        const list = CATALOG[cat] || [];
+        if (list.length <= 1) return list[0] ? list[0].id : currentId;
+        const candidates = list.filter((x) => x.id !== currentId);
+        const pick = candidates[Math.floor(Math.random() * candidates.length)];
+        return pick ? pick.id : list[0].id;
+      }
+
+      function randomizeEntry(entry) {
+        entry.proteine = randomCategoryId("proteines", entry.proteine);
+        entry.glucide = randomCategoryId("glucides", entry.glucide);
+        entry.legume = randomCategoryId("legumes", entry.legume);
+        entry.dessert = randomCategoryId("desserts", entry.dessert);
+      }
+
+      function computeMacros() {
+        const kcal = Math.max(1600, Number(state.targets.kcal) || 2800);
+        const prot = Math.max(80, Number(state.targets.prot) || 200);
+        const lipKcal = Math.max(60 * 9, kcal * 0.27);
+        const lip = Math.round(lipKcal / 9);
+        const protKcal = prot * 4;
+        const gluc = Math.max(50, Math.round((kcal - protKcal - lip * 9) / 4));
+        return { kcal, prot, gluc, lip };
+      }
+
+      function getScaleFactor() {
+        const m = computeMacros();
+        return {
+          protFactor: m.prot / 200,
+          glucFactor: m.gluc / 320
+        };
+      }
+
+      function findItem(cat, id) {
+        const arr = CATALOG[cat] || [];
+        return arr.find((x) => x.id === id) || arr[0];
+      }
+
+      function calibratedQty(cat, item) {
+        const f = getScaleFactor();
+        if (item.unit !== "g") return item.baseQty;
+        if (cat === "proteines") return Math.round(item.baseQty * f.protFactor);
+        if (cat === "glucides") return Math.round(item.baseQty * f.glucFactor);
+        return item.baseQty;
+      }
+
+      function computeCoursesByRayon() {
+        const totals = new Map();
+        state.week.forEach((entry) => {
+          const pairs = [
+            ["proteines", entry.proteine],
+            ["glucides", entry.glucide],
+            ["legumes", entry.legume],
+            ["desserts", entry.dessert]
+          ];
+          pairs.forEach(([cat, id]) => {
+            const item = findItem(cat, id);
+            if (!item) return;
+            const qty = calibratedQty(cat, item) * state.parts;
+            const key = `${item.rayon}||${item.nom}||${item.unit}`;
+            const prev = totals.get(key) || { rayon: item.rayon, nom: item.nom, unit: item.unit, qty: 0 };
+            prev.qty += qty;
+            totals.set(key, prev);
+          });
+        });
+
+        const byRayon = new Map();
+        totals.forEach((val, key) => {
+          if (!byRayon.has(val.rayon)) byRayon.set(val.rayon, []);
+          byRayon.get(val.rayon).push({ key, ...val });
+        });
+        return byRayon;
+      }
+
+      function renderHeader() {
+        const m = computeMacros();
+        const sports = state.week.filter((d) => d.sport).length;
+        document.getElementById("kpiKcal").textContent = String(m.kcal);
+        document.getElementById("kpiProt").textContent = m.prot + " g";
+        document.getElementById("kpiSports").textContent = String(sports);
+      }
+
+      function buildSelectOptions(cat, selectedId) {
+        return CATALOG[cat]
+          .map((item) => {
+            const q = calibratedQty(cat, item);
+            const label = item.unit === "g" ? `${item.nom} (~${q}g)` : item.nom;
+            const sel = item.id === selectedId ? " selected" : "";
+            return `<option value="${item.id}"${sel}>${label}</option>`;
+          })
+          .join("");
+      }
+
+      function renderWeek() {
+        const container = document.getElementById("weekContainer");
+        container.innerHTML = state.week
+          .map((entry, idx) => {
+            const midiNote = idx === 5 || idx === 6 ? "Week-end (libre)" : "Midi : restes de la veille";
+            return `
+              <div class="card">
+                <div class="day-head">
+                  <div>
+                    <div class="day-title">${entry.day}</div>
+                    <div class="day-sub">${midiNote}</div>
+                  </div>
+                  <button class="small" data-dice-day="${idx}" title="Tirage aléatoire
